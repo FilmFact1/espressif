@@ -26,7 +26,7 @@ android {
 
 dependencies {
   api project(':api:dac:jdk')
-  api project(':db')
+  api project(':store:android')
   implementation deps.kotlin.stdlib.jdk
   api deps.kotlin.coroutines.jdk
   implementation deps.kotlin.coroutines.android
