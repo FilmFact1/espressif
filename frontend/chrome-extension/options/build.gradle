@@ -1,0 +1,27 @@
+apply plugin: 'kotlin2js'
+apply plugin: 'kotlin-dce-js'
+apply plugin: 'com.eriwen.gradle.js'
+
+dependencies {
+  compile deps.kotlin.stdlib.js
+  compile deps.kotlin.coroutines.js
+  compile project(':frontend:chrome-extension:common')
+  compile project(':chrome-platform')
+  compile project(':references:js')
+  compile project(':store:js')
+}
+
+combineJs {
+  source = [
+          // Order is important!
+          "$buildDir/kotlin-js-min/main/kotlin.js",
+          "$buildDir/kotlin-js-min/main/kotlinx-coroutines-core.js",
+          "$buildDir/kotlin-js-min/main/common.js",
+          "$buildDir/kotlin-js-min/main/chrome-platform.js",
+          "$buildDir/kotlin-js-min/main/references.js",
+          "$buildDir/kotlin-js-min/main/store.js",
+          "$buildDir/kotlin-js-min/main/options.js",
+  ]
+  dest = file("$buildDir/combined/${archivesBaseName}.js")
+}
+combineJs.dependsOn(runDceKotlinJs)
