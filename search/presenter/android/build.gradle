@@ -26,7 +26,6 @@ android {
 dependencies {
   expectedBy project(':search:presenter')
 
-  api project(':references:jdk')
   api project(':sync:android')
 
   implementation deps.kotlin.stdlib.jdk
